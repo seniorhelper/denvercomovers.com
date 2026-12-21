@@ -1,0 +1,67 @@
+/* Lobbylane access planner: a building directory board. Square edges, teal frame, lime highlights. */
+.lb-tool{padding:34px 0 12px;scroll-margin-top:72px}
+.lb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.lb-bar h2{margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.lb-tag{font:800 .78rem/1 var(--font);letter-spacing:.12em;text-transform:uppercase;background:var(--a);color:var(--on-a);padding:8px 10px;border-radius:2px}
+.lb-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff}
+.lb-date,.lb-side{padding:16px;margin:0;border:0;min-width:0}
+.lb-date{background:var(--p);color:var(--on-p)}
+.lb-side+.lb-side{border-left:1px solid var(--line)}
+.lb-date+.lb-side{border-left:2px solid var(--ink)}
+.lb-side legend{float:left;width:100%;font:800 .85rem/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:0 0 6px;border-bottom:2px solid var(--a);margin-bottom:4px}
+.lb-side legend+*{clear:both}
+.lb-in label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}
+.lb-in .opt{font-weight:400;color:var(--mute)}
+.lb-date label{color:var(--on-p)}
+.lb-in select,.lb-in input[type=date],.lb-in input[type=number]{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 10px;border:1.5px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.lb-in select:focus-visible,.lb-in input:focus-visible{outline:3px solid var(--a);outline-offset:1px;border-color:var(--ink)}
+.lb-count{font:800 1.6rem/1.1 var(--hfont);margin:14px 0 10px;color:var(--a)}
+.lb-chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:600!important;color:var(--on-p);min-height:44px}
+.lb-chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--a);flex:none}
+.lb-flags{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.lb-flags li{padding:10px 14px;border-left:6px solid var(--p);background:var(--soft);font-weight:600;font-size:.95rem}
+.lb-flags li.good{border-left-color:#4d7c0f;background:#f4fbe3}
+.lb-flags li.warn{border-left-color:#b7791f;background:#fff8e6}
+.lb-flags li.bad{border-left-color:#b42318;background:#fdecea}
+.lb-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.lb-tasks h3{margin:0 0 8px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em}
+.lb-list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.lb-t{display:grid;grid-template-columns:92px 24px 1fr;gap:10px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--line);animation:lb-in .3s ease-out both}
+@keyframes lb-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.lb-d{font:700 .82rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--ink);color:#fff;padding:4px 6px;text-align:center;border-radius:2px}
+.lb-t.now .lb-d{background:var(--a);color:var(--on-a)}
+.lb-t.late .lb-d{background:#b42318}
+.lb-t.city .lb-d{background:var(--p)}
+.lb-t.day .lb-d{background:var(--pd)}
+.lb-t input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--p)}
+.lb-t label{font-size:.93rem;line-height:1.45;cursor:pointer}
+.lb-t input:checked+label{color:var(--mute);text-decoration:line-through}
+.lb-sheet{border:2px dashed var(--ink);border-radius:var(--r);padding:14px;background:#fff}
+.lb-sheet-h{font:800 .85rem/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.lb-sheet-date{background:var(--a);color:var(--on-a);padding:2px 6px;letter-spacing:0}
+.lb-sheet-body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lb-col h4{margin:0 0 6px;font-size:.95rem;border-bottom:2px solid var(--p);padding-bottom:4px}
+.lb-col dl{margin:0;font-size:.88rem}
+.lb-col dt{color:var(--mute);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+.lb-col dd{margin:0;font-weight:700}
+.lb-sheet-f{font-size:.8rem;color:var(--mute);margin:10px 0 0}
+.lb-src{font-size:.8rem;color:var(--mute);margin:14px 0}
+.lb-actions{display:flex;flex-wrap:wrap;gap:10px}
+.lb-prefilled{background:var(--soft);border-left:4px solid var(--p);padding:8px 10px;font-size:.88rem;font-weight:600}
+@media (max-width:980px){.lb-in{grid-template-columns:1fr 1fr}.lb-date{grid-column:1/-1}.lb-date+.lb-side{border-left:0}.lb-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.lb-in{grid-template-columns:1fr}.lb-side+.lb-side{border-left:0;border-top:1px solid var(--line)}.lb-t{grid-template-columns:24px 1fr}.lb-d{grid-column:1/-1;justify-self:start}.lb-actions .btn{flex:1 1 100%}.lb-sheet-body{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.lb-t{animation:none}}
+@media print{
+ .bar,.hero,.body,.band,.foot,.lb-in,.lb-actions,.lb-src,.lb-bar,.skip,.made{display:none!important}
+ .lb-grid{grid-template-columns:1fr}.lb-t{animation:none}
+ .lb-d,.lb-sheet-date{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* Phones and tablets: hero copy, then the tool, then the quote form */
+@media (max-width:980px){
+ body #main{display:flex;flex-direction:column}
+ body #main>*{order:5}
+ body #main>.hero,body #main>.hero>.in{display:contents}
+ body #main .hero-copy{order:1;background:var(--hero-bg,var(--soft));border-bottom:1px solid var(--line);padding:16px 20px 22px}
+ body #main>#access-planner{order:2}
+ body #main .hero .quote-card{order:3;width:calc(100% - 40px);margin:18px auto 6px}
+}
