@@ -202,3 +202,72 @@ body.v-bold .hero .btn.ghost{border-color:var(--on-p);color:var(--on-p)}
 .code-box textarea{width:100%;font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:calc(var(--r) * .6);padding:10px;resize:vertical}
 .code-box .copy-btn{margin-top:10px}
 
+
+/* ---- r2 additions (Dec 2026): freshness line, sources list, sweep-day check, utility planner ---- */
+.reviewed{font-size:.88rem;color:var(--mute);margin:0 0 18px;padding:6px 10px;border-left:4px solid var(--a);background:var(--soft)}
+.reviewed a{font-weight:700}
+.sources{font-size:.92rem;padding-left:20px}.sources li{margin:4px 0}
+.src-note{font-size:.85rem;color:var(--mute)}
+.tool-prefilled{background:var(--soft);border-left:4px solid var(--p);padding:8px 10px;font-size:.88rem;font-weight:600}
+.ss-tool,.ut-tool{padding:34px 0 12px;scroll-margin-top:72px}
+.ss-bar,.ut-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.ss-bar h2,.ut-bar h2{margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.ss-tag,.ut-tag{font:800 .78rem/1 var(--font);letter-spacing:.12em;text-transform:uppercase;background:var(--a);color:var(--on-a);padding:8px 10px;border-radius:2px}
+.ss-lede{max-width:70ch;color:var(--mute);margin:0 0 14px}
+.ss-in,.ut-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:#fff}
+.ss-date,.ut-date{padding:16px;background:var(--p);color:var(--on-p);min-width:0}
+.ss-date label,.ut-date label{color:var(--on-p)}
+.ut-note{font-size:.85rem;margin:12px 0 0;color:var(--on-p)}
+.ss-side,.ut-side{padding:16px;margin:0;border:0;min-width:0}
+.ss-side+.ss-side,.ut-side+.ut-side{border-left:1px solid var(--line)}
+.ss-side>legend,.ut-side>legend{float:left;width:100%;font:800 .85rem/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:0 0 6px;border-bottom:2px solid var(--a);margin-bottom:4px}
+.ss-side>legend+*,.ut-side>legend+*{clear:both}
+.ss-in label,.ut-in label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 4px}
+.ss-in select,.ss-in input[type=date],.ut-in select,.ut-in input[type=date]{width:100%;font:inherit;font-size:16px;min-height:46px;padding:8px 10px;border:1.5px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.ss-in select:focus-visible,.ss-in input:focus-visible,.ut-in select:focus-visible,.ut-in input:focus-visible{outline:3px solid var(--a);outline-offset:1px;border-color:var(--ink)}
+.ss-weeks{border:0;padding:0;margin:10px 0 0;min-width:0}
+.ss-weeks legend{font-weight:700;font-size:.88rem;padding:0;margin-bottom:4px}
+.ss-in .ss-wk{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 12px 0 0;font-weight:600}
+.ss-wk input{width:20px;height:20px;accent-color:var(--p)}
+.ss-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ss-flags,.ut-flags{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.ss-flags li,.ut-flags li{padding:10px 14px;border-left:6px solid var(--p);background:var(--soft);font-weight:600;font-size:.95rem}
+.ss-flags li.good,.ut-flags li.good{border-left-color:#4d7c0f;background:#f4fbe3}
+.ss-flags li.warn,.ut-flags li.warn{border-left-color:#b7791f;background:#fff8e6}
+.ss-flags li.bad,.ut-flags li.bad{border-left-color:#b42318;background:#fdecea}
+.ss-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.ss-grid h3{margin:0 0 8px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em}
+.ss-list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.ss-t,.ss-none{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:.95rem}
+.ss-d,.ut-d{font:700 .82rem/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--ink);color:#fff;padding:4px 6px;border-radius:2px;text-align:center}
+.ss-t.clash .ss-d{background:#b42318}
+.ss-t.same .ss-d{background:#8a5a00}
+.ss-do{margin:0;padding-left:20px}.ss-do li{margin:0 0 8px}
+.ss-src,.ut-src{font-size:.8rem;color:var(--mute);margin:14px 0}
+.ss-actions,.ut-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ut-printhead{display:none}
+.ut-list{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.ut-t{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start;padding:12px 4px;border-bottom:1px solid var(--line);animation:ut-in .3s ease-out both}
+@keyframes ut-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.ut-t.now .ut-d{background:var(--a);color:var(--on-a)}
+.ut-t.late .ut-d{background:#b42318}
+.ut-b p{margin:0 0 4px}.ut-b a{font-weight:700;font-size:.92rem}
+.ut-c{font:800 .78rem/1.2 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:980px){.ss-in,.ut-in{grid-template-columns:1fr 1fr}.ss-date,.ut-date{grid-column:1/-1}.ss-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.ss-in,.ut-in{grid-template-columns:1fr}.ss-side+.ss-side,.ut-side+.ut-side{border-left:0;border-top:1px solid var(--line)}.ut-t{grid-template-columns:1fr}.ut-d{justify-self:start}.ss-actions .btn,.ut-actions .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ut-t{animation:none}}
+@media print{
+ body.has-tool .bar,body.has-tool .hero,body.has-tool .body,body.has-tool .band,body.has-tool .foot,.ss-in,.ut-in,.ss-actions,.ut-actions,.ss-src,.ut-src,.ss-bar,.ut-bar,.ss-lede,.skip,.made{display:none!important}
+ .ut-printhead{display:block;font-weight:800;margin:0 0 8px}
+ .ut-t{animation:none;break-inside:avoid}
+ .ss-d,.ut-d{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* Phones and tablets: hero copy, then the tool, then the quote form */
+@media (max-width:980px){
+ body.has-tool #main{display:flex;flex-direction:column}
+ body.has-tool #main>*{order:5}
+ body.has-tool #main>.hero,body.has-tool #main>.hero>.in{display:contents}
+ body.has-tool #main .hero-copy{order:1;background:var(--hero-bg,var(--soft));border-bottom:1px solid var(--line);padding:16px 20px 22px}
+ body.has-tool #main>.ss-tool,body.has-tool #main>.ut-tool{order:2}
+ body.has-tool #main .hero .quote-card{order:3;width:calc(100% - 40px);margin:18px auto 6px}
+}
