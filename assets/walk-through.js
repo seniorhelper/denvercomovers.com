@@ -29,7 +29,7 @@
   function load() {
     try {
       var s = JSON.parse(window.localStorage.getItem(KEY) || "null");
-      if (s) { state.meta = obj(s.meta); state.items = obj(s.items); state.dates = obj(s.dates); }
+      if (s) { state.meta = obj(s.meta); state.items = obj(s.items); state.dates = obj(s.dates); note.textContent = "Saved in this browser only."; }
     } catch (e) { /* unreadable or blocked: start with an empty record */ }
   }
   function save() {
